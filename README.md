@@ -4,7 +4,8 @@ Self-hosted server running my personal services — local AI, file storage, moni
 data-labelling tools — behind a single TLS reverse proxy with SSO and mandatory 2FA.
 Everything is containerised, reachable from anywhere, and protected at the edge.
 
-> Domains, IPs and secrets in this repo are placeholders (`example.duckdns.org`, `.env.example`).
+> Everything here mirrors the live server — except secrets, which are never committed (`.env.example` templates instead).
+> Live at `https://jtmdev.duckdns.org` (login required).
 
 ## Highlights
 
@@ -78,8 +79,12 @@ proxy/      nginx forward-auth snippet used on every proxy host
 firewall/   DOCKER-USER iptables policy
 scripts/    DDNS update, cert deploy, thermal alert, graceful shutdown
 systemd/    Wake-on-LAN unit
-docs/       troubleshooting log and network redesign plan
+docs/       system inventory, troubleshooting log, network redesign plan
+CLAUDE.md   how this repo maps to the live server — guide for AI-assisted changes
 ```
+
+The full inventory (hardware, host services, cron jobs, access, and where each file lives on the
+server) is in [docs/system.md](docs/system.md).
 
 ## Security model
 

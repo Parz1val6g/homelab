@@ -44,7 +44,7 @@ with a one-off migration script.
 
 ## 4. Wildcard certificate issuance loops forever
 
-**Symptom:** `acme.sh` requesting `example.duckdns.org` and `*.example.duckdns.org` together never finished.
+**Symptom:** `acme.sh` requesting `jtmdev.duckdns.org` and `*.jtmdev.duckdns.org` together never finished.
 
 **Root cause:** both names need a `_acme-challenge` TXT record at the same time,
 but DuckDNS stores only **one** TXT record per domain — each one overwrote the other.

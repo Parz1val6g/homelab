@@ -4,7 +4,7 @@
 #   npm-1 = wildcard *.DOMAIN, npm-2 = apex DOMAIN
 # (DuckDNS only holds one TXT record at a time, so they're issued separately.)
 set -euo pipefail
-DOMAIN="${DOMAIN:?set DOMAIN, e.g. example.duckdns.org}"
+DOMAIN="jtmdev.duckdns.org"
 ACME="$HOME/.acme.sh"
 
 docker cp "$ACME/*.${DOMAIN}_ecc/fullchain.cer"      nginx-proxy-manager:/data/custom_ssl/npm-1/fullchain.pem

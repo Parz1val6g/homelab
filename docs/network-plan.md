@@ -42,7 +42,7 @@ Internet ─ ISP router (modem + Wi-Fi + phone line, DHCP off)
   numeric function IDs). I verified the IDs on this firmware: DHCP 105/106, port forwarding 121/122,
   Wi-Fi 300/301, WPS 309/310. The watchdog polls the DHCP state; if DHCP is back on, a reset happened,
   and it re-applies DHCP off, SSID and passphrase, port forwards 80/443, and WPS off.
-- **Split-horizon DNS:** AdGuard rewrites `*.example.duckdns.org` to the server's LAN IP, which
+- **Split-horizon DNS:** AdGuard rewrites `*.jtmdev.duckdns.org` to the server's LAN IP, which
   removes the need for per-device `hosts` entries (the router has no NAT hairpin).
 
 ## Failure modes

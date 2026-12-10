@@ -30,8 +30,8 @@ services:
       - "81:81"     # admin UI — LAN/Tailscale only (blocked by DOCKER-USER)
       - "443:443"
     volumes:
-      - ${DATA_DIR}/nginx-proxy-manager/data:/data
-      - ${DATA_DIR}/nginx-proxy-manager/letsencrypt:/etc/letsencrypt
+      - /home/joeltm/nginx-proxy-manager/data:/data
+      - /home/joeltm/nginx-proxy-manager/letsencrypt:/etc/letsencrypt
     environment:
       - SUPPRESS_NO_CONFIG_WARNING=1
     networks:
@@ -44,7 +44,7 @@ services:
     container_name: authelia
     restart: always
     volumes:
-      - ${DATA_DIR}/authelia/config:/config
+      - /home/joeltm/authelia/config:/config
     environment:
       - X_AUTHELIA_CONFIG=/config/configuration.yml
     networks:
@@ -56,8 +56,8 @@ services:
     container_name: homepage
     restart: always
     volumes:
-      - ${DATA_DIR}/custom-homepage/index.html:/usr/share/nginx/html/index.html:ro
-      - ${DATA_DIR}/custom-homepage/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /home/joeltm/custom-homepage/index.html:/usr/share/nginx/html/index.html:ro
+      - /home/joeltm/custom-homepage/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       homelab:
         ipv4_address: 172.20.0.4
@@ -110,7 +110,7 @@ services:
     container_name: file-manager
     restart: always
     volumes:
-      - ${NAS_DIR}:/srv
+      - /home/joeltm/nas-data:/srv
     environment:
       - UID=1000
       - GID=1000
@@ -127,7 +127,7 @@ services:
     ports:
       - "445:445"
     volumes:
-      - ${NAS_DIR}:/share/nas
+      - /home/joeltm/nas-data:/share/nas
     command: -p -u "${SAMBA_USER};${SAMBA_PASSWORD}" -s "HomeLab;/share/nas;0;0;no;${SAMBA_USER}"
     networks:
       homelab:
@@ -160,7 +160,7 @@ services:
   # Photogrammetry web UI (Meshroom) — needs the NVIDIA GPU
   meshroom-web:
     build:
-      context: ${DATA_DIR}/meshroom-web
+      context: /home/joeltm/meshroom-web
     container_name: meshroom-web
     restart: always
     volumes:
