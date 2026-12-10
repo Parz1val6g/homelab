@@ -1,0 +1,15 @@
+# DOCKER-USER chain (iptables, filter table) — persisted with netfilter-persistent.
+# Docker publishes ports by inserting DNAT/ACCEPT rules that bypass host firewalls
+# like UFW; DOCKER-USER is evaluated first, so it is the right place to restrict them.
+#
+# Policy: containers are reachable only from the LAN and Tailscale,
+# except the reverse proxy on 80/443. Containers may initiate outbound traffic.
+
+-A DOCKER-USER -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A DOCKER-USER -s 192.168.0.0/24 -j ACCEPT
+-A DOCKER-USER -i tailscale0 -j ACCEPT
+# containers -> internet (without this, image pulls/ACME/API calls from containers fail)
+-A DOCKER-USER -s 172.16.0.0/12 -o enp4s0 -j ACCEPT
+# internet -> reverse proxy only (DNAT already rewrote the destination to the container IP)
+-A DOCKER-USER -d 172.20.0.2/32 -p tcp -m multiport --dports 80,443 -j ACCEPT
+-A DOCKER-USER -j DROP

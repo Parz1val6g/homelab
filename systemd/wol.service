@@ -1,0 +1,10 @@
+[Unit]
+Description=Enable Wake-on-LAN (magic packet) on the wired NIC
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/ethtool -s enp4s0 wol g
+
+[Install]
+WantedBy=multi-user.target
